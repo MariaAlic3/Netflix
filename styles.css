@@ -1,0 +1,228 @@
+/* Variáveis CSS - Paleta Netflix */
+/*
+  :root define variáveis globais acessíveis em todo o CSS.
+  Isso facilita manter consistência de cores e transições.
+*/
+:root {
+    --netflix-red: #e50914;          /* Vermelho principal da marca */
+    --netflix-black: #141414;        /* Preto escuro de fundo */
+    --netflix-white: #ffffff;        /* Branco para texto */
+    --netflix-gray: #831010;         /* Cinza avermelhado para itens secundários */
+    --netflix-light-gray: #f5f5f1;   /* Cinza claro para contrastes suaves */
+    --transition: all 0.3s ease-in-out; /* Transição padrão para animações sutis */
+}
+
+/* Reset e Estilos Base */
+/*
+  * faz reset de margens e preenchimentos padrão de todos os elementos
+  box-sizing: border-box faz padding/border contar dentro da largura/altura.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Comportamento de rolagem suave para links âncora */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Body: estrutura principal do layout da página */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* fonte legível */
+    background: radial-gradient(circle at top, #333 0%, #141414 60%); /* fundo degradê escuro */
+    background-color: var(--netflix-black); /* fallback escuro */
+    color: var(--netflix-white); /* texto branco sobre fundo escuro */
+
+    min-height: 100vh; /* garante que o body ocupe toda a altura da janela */
+    display: flex; /* centraliza o conteúdo horizontal e verticalmente */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main: container central que limita largura e alinha verticalmente */
+main {
+    width: 100%;
+    max-width: 1200px; /* limita largura em telas grandes */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem; /* espaçamento interno nos quatro lados */
+}
+
+/* Título principal (H1) */
+h1 {
+    font-size: 3.5rem; /* tamanho grande para destaque */
+    font-weight: 500; /* peso médio */
+    margin-bottom: 2rem; /* espaço para a seção de perfis */
+    text-align: center; /* centraliza texto */
+    text-transform: none; /* mantém capitalização original */
+}
+
+/* Section: wrapper para cards de perfil */
+section {
+    width: 100%;
+    display: flex; /* usa flex para centralização */
+    justify-content: center;
+    min-height: auto; /* não força altura longa */
+}
+
+/* .profiles: grid responsivo dos cards */
+.profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* número de colunas se adapta */
+    gap: 2rem; /* espaçamento entre cards */
+    justify-items: center; /* centraliza cada card dentro da célula */
+    width: 100%;
+}
+
+/* .profile: cada card individual clicável */
+.profile {
+    cursor: pointer; /* indica interatividade */
+    transition: var(--transition); /* anima mudanças suaves */
+    perspective: 1000px; /* profundidade 3D para hover */
+}
+
+.profile:hover {
+    transform: scale(1.15); /* aumenta card no hover */
+}
+
+.profile figure {
+    position: relative;
+    overflow: visible; /* evita recorte de sombras/transformações */
+    border-radius: 8px; /* cantos arredondados */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); /* sombra 3D */
+    transition: var(--transition); /* anima mudanças */
+}
+
+.profile img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover; /* preenche o quadro sem distorcer */
+    display: block;
+    transition: var(--transition);
+    border-radius: 8px; /* cantos arredondados da imagem */
+}
+
+.profile:hover img {
+    filter: brightness(0.8) saturate(1.2); /* torna imagem mais vibrante */
+    transform: scale(1.05); /* leve zoom em hover */
+    border: 3px solid var(--netflix-red); /* destaque vermelho Netflix */
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.5); /* brilho vermelho */
+}
+
+/* Legenda de perfil (figcaption) */
+.profile figcaption {
+    padding: 0.8rem 0.5rem; /* espaço interno */
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+    color: var(--netflix-white);
+    opacity: 0.7; /* leve transparência */
+    transition: var(--transition);
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem; /* distância acima do título */
+}
+
+.profile:hover figcaption {
+    color: #ffffff; /* texto mais claro no hover */
+    opacity: 1; /* completamente visível */
+}
+
+/* Design responsivo para tablets e telas intermediárias */
+@media (max-width: 768px) {
+    h1 {
+        margin-bottom: 2rem;
+    }
+
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); /* cards menores */
+        gap: 1.5rem;
+    }
+
+    .profile img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Design responsivo para celulares pequenos */
+@media (max-width: 600px) {
+    main {
+        padding: 1rem; /* menos espaçamento em telas pequenas */
+    }
+
+    h1 {
+        font-size: 2rem; /* Tamanho ajustado para telas médias/pequenas */
+        margin-bottom: 2rem;    
+    }
+
+    .profiles {
+        /* FORÇA 2 COLUNAS: Isso resolve o problema das 3 fileiras */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 2rem;
+        max-width: 340px; /* Mantém os pares de perfis mais próximos e elegantes */
+        margin: 0 auto;
+        /* Força exatamente 2 colunas iguais */
+        /*grid-template-columns: repeat(2, 1fr); 
+        /* Ajusta o gap para os itens não ficarem colados */
+        /*gap: 1.5rem; 
+        /* Garante que o grid ocupe a largura necessária */
+        /*width: auto;
+        max-width: 400px; 
+        margin: 0 auto; */
+    }
+
+    .profile img {
+        /* Garante que as imagens fiquem quadradas e responsivas dentro das 2 colunas */
+        width: 100%;
+        max-width: 140px; /* Limite para não ficarem gigantes em telas de 480px */
+        height: auto;
+        aspect-ratio: 1 / 1; /* Mantém o quadrado perfeito */
+        object-fit: cover;
+    }
+
+    .profile figcaption {
+        font-size: 1.2rem; /* menor fonte para espaço reduzido */
+    }
+}
+
+/* Animação de entrada em slide para cards */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* começa abaixo */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* termina na posição normal */
+    }
+}
+
+.profile {
+    animation: slideIn 0.5s ease-out forwards; /* aplica animação a cada card */
+}
+
+.profile:nth-child(1) { animation-delay: 0.1s; } /* delay para sequencializar */
+.profile:nth-child(2) { animation-delay: 0.2s; }
+.profile:nth-child(3) { animation-delay: 0.3s; }
+
+/* Acessibilidade: reduz animações quando usuário preferir movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus para teclado: quando o card recebe foco por Tab */
+.profile:focus-within img {
+    outline: 3px solid var(--netflix-red); /* borda de foco vermelha */
+    outline-offset: 4px; /* distância do conteúdo */
+    border-radius: 8px; /* mantém cantos arredondados */
+}
